@@ -2,6 +2,9 @@
 # Resource Centre System
 # ============================================================
 
+from itertools import count
+
+
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
     ["C002", "Canon PowerShot A4000 IS", "Yes", ""],
@@ -17,16 +20,17 @@ l = [
 def menu():
     x = -1
     # valid choices are 0 to 4 (0 = Quit)
-    while not 0 <= x <= 5:
+    while not 0 <= x <= 6:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
         print("1. Add item")
         print("2. Display available items")
         print("3. Loan item")
         print("4. Return item")
+        print("5. Count available items")
         print("0. Quit")
         x = int(input("Enter your choice >"))
-        if not 0 <= x <= 5:
+        if not 0 <= x <= 6:
             print("Invalid choice, please enter again.\n")
     return x
 
@@ -131,6 +135,10 @@ def go():
             else:
                 print("Invalid item type.")
 
+        elif x == 5: 
+                print("Cameras available:", count_available(c))
+                print("Laptops available:", count_available(l))
+
         else:
             print("Invalid choice.")
 
@@ -142,5 +150,11 @@ def go():
 def tag_unused():
     return "___never___"
 
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+    return count
 
 go()
