@@ -2,6 +2,7 @@
 # Resource Centre System
 # ============================================================
 
+from email import message
 from itertools import count
 
 MENU_MIN = 0
@@ -46,10 +47,7 @@ def go():
     while choice != 0:
 
         if choice == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
+            print_header("Add item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -152,9 +150,12 @@ def go():
 
     print("Good bye.")
 
+def print_header(message):
+    print("")
+    print("==============================================")
 
-def tag_unused():
-    return "___never___"
+    print(message)
+    print("==============================================")
 
 def count_available(items):
     count = 0
